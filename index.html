@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Boletim Escolar</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #007BFF, #00c6ff);
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 350px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 16px;
+            cursor: pointer;
+            background: linear-gradient(135deg, #007BFF, #0056b3);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            margin: 5px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            background: linear-gradient(135deg, #0056b3, #003f7f);
+        }
+
+        #resultado {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-radius: 5px;
+            text-align: left;
+            max-height: 250px;
+            overflow-y: auto;
+        }
+
+        .aprovado {
+            color: green;
+            font-weight: bold;
+        }
+
+        .reprovado {
+            color: red;
+            font-weight: bold;
+        }
+
+        hr {
+            margin: 15px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>📘 Boletim Escolar</h1>
+
+        <button id="btnGerar" onclick="gerarBoletim()">Gerar Boletim</button>
+        <button id="btnSair" onclick="sair()" style="display: none;">Sair</button>
+
+        <div id="resultado"></div>
+    </div>
+
+    <script src="matriz.js"></script>
+    <script src="while.js"></script>
+    <script src="for.js"></script>
+
+    <script>
+        function sair() {
+            window.location.href = "about:blank";
+        }
+
+        // alteramos a função gerarBoletim para mostrar o botão de sair
+        const btnSair = document.getElementById("btnSair");
+
+        // guardamos a versão original
+        const gerarBoletimOriginal = gerarBoletim;
+
+        // nova versão da função
+        gerarBoletim = function() {
+            gerarBoletimOriginal();  // chama o código original do boletim
+            btnSair.style.display = "inline-block"; // mostra o botão sair
+        }
+    </script>
+
+</body>
+</html>
