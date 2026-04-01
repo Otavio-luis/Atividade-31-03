@@ -38,12 +38,6 @@
             border: none;
             border-radius: 5px;
             margin: 5px;
-            transition: 0.3s;
-        }
-
-        button:hover {
-            transform: scale(1.05);
-            background: linear-gradient(135deg, #0056b3, #003f7f);
         }
 
         #resultado {
@@ -52,8 +46,6 @@
             background-color: #f9f9f9;
             border-radius: 5px;
             text-align: left;
-            max-height: 250px;
-            overflow-y: auto;
         }
 
         .aprovado {
@@ -65,45 +57,55 @@
             color: red;
             font-weight: bold;
         }
-
-        hr {
-            margin: 15px 0;
-        }
     </style>
 </head>
 
 <body>
 
-    <div class="container">
-        <h1>📘 Boletim Escolar</h1>
+<div class="container">
+    <h1>📘 Boletim Escolar</h1>
 
-        <button id="btnGerar" onclick="gerarBoletim()">Gerar Boletim</button>
-        <button id="btnSair" onclick="sair()" style="display: none;">Sair</button>
+    <button onclick="gerarBoletim()">Gerar Boletim</button>
+    <button id="btnSair" onclick="sair()" style="display:none;">Sair</button>
 
-        <div id="resultado"></div>
-    </div>
+    <div id="resultado"></div>
+</div>
 
-    <script src="matriz.js"></script>
-    <script src="while.js"></script>
-    <script src="for.js"></script>
+<script>
+function gerarBoletim() {
+    let resultado = document.getElementById("resultado");
 
-    <script>
-        function sair() {
-            window.location.href = "about:blank";
+    let alunos = [
+        ["Ana", 7, 8],
+        ["João", 5, 4],
+        ["Maria", 9, 10]
+    ];
+
+    resultado.innerHTML = "";
+
+    for (let i = 0; i < alunos.length; i++) {
+        let nome = alunos[i][0];
+        let n1 = alunos[i][1];
+        let n2 = alunos[i][2];
+
+        let media = (n1 + n2) / 2;
+
+        if (media >= 6) {
+            resultado.innerHTML += nome + " - Média: " + media + 
+            " <span class='aprovado'>Aprovado</span><br>";
+        } else {
+            resultado.innerHTML += nome + " - Média: " + media + 
+            " <span class='reprovado'>Reprovado</span><br>";
         }
+    }
 
-        // alteramos a função gerarBoletim para mostrar o botão de sair
-        const btnSair = document.getElementById("btnSair");
+    document.getElementById("btnSair").style.display = "inline-block";
+}
 
-        // guardamos a versão original
-        const gerarBoletimOriginal = gerarBoletim;
-
-        // nova versão da função
-        gerarBoletim = function() {
-            gerarBoletimOriginal();  // chama o código original do boletim
-            btnSair.style.display = "inline-block"; // mostra o botão sair
-        }
-    </script>
+function sair() {
+    location.reload();
+}
+</script>
 
 </body>
 </html>
